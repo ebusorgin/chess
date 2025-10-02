@@ -1,0 +1,16 @@
+<div class="friends-container">
+    <h2 class="title">X-Chess</h2>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search by name" [(ngModel)]="searchQuery">
+        <button (click)="searchFriends()">asdasd</button>
+    </div>
+
+    <button class="invite-btn" (click)="inviteFriends()">📨 Invite friends</button>
+
+    <div class="empty-friends">
+        <div class="icon">➕</div>
+        <p class="no-friends-title">No one here yet?</p>
+        <p class="no-friends-text">Add your first friend and make the game more fun!</p>
+    </div>
+</div>

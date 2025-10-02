@@ -1,0 +1,42 @@
+
+
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-bg: #1e1e1e;
+    --secondary-bg: #282828;
+    --border-color: #444;
+    --text-color: #ddd;
+    --highlight-color: #f4a261;
+    --button-green: #2ecc71;
+    --button-red: #e74c3c;
+    --button-blue: #3498db;
+    --button-hover-dark: rgba(255, 255, 255, 0.2);
+    --inactive-color: #999;
+}
+.logo-container img {
+    width: 60px;
+    height: 60px;
+    border-radius: 20%;
+    border-top: 2px solid #515151;
+    border-left: 2px solid #515151;
+
+    box-shadow:
+            inset -3px -3px 6px rgba(255, 255, 255, 0.7),
+            inset 3px 3px 6px rgba(0, 0, 0, 0.2),
+            5px 5px 10px rgba(0, 0, 0, 0.3);
+
+    background: linear-gradient(145deg, #e6e6e6, #cccccc);
+    transition: all 0.3s ease;
+}
+
+
+.logo-container:hover {
+    transform: scale(1.01);
+}

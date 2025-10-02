@@ -1,0 +1,15 @@
+{
+  "asyncapi": "2.6.0",
+  "info": {
+    "title": "Websocket Service",
+    "version": "1.0.0"
+  },
+  "servers": {
+    "ws-server": {
+      "url": "wss://ws.x-chess.dev:443/ws",
+      "protocol": "wss",
+      "description": "Websocket Server"
+    }
+  },
+  "channels": {}
+}

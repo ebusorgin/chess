@@ -1,0 +1,82 @@
+<div class="logs-container">
+    <h2>Game Party Debugging Panel</h2>
+
+    <div class="search-section">
+        <label for="gameId">Party search by ID:</label>
+        <input type="text" id="gameId" [(ngModel)]="gameId" placeholder="Enter the batch ID" />
+        <button (click)="searchGame()">Find a party</button>
+    </div>
+
+    <div class="game-details" *ngIf="gameData">
+        <h3>Batch data</h3>
+        <p><strong>Party ID:</strong> {{ gameData.id }}</p>
+        <p><strong>Mode:</strong> {{ gameData.mode }}</p>
+        <p><strong>Start date:</strong> {{ gameData.createdAt | date:'medium' }}</p>
+        <p><strong>End date:</strong> {{ gameData.updatedAt | date:'medium' }}</p>
+        <p><strong>Status:</strong> {{ gameData.finished ? 'Завершена' : 'Не завершена' }}</p>
+        <p *ngIf="gameData.drawn"><strong>Draw:</strong> Yes</p>
+        <p *ngIf="gameData.winnerId"><strong>Winner:</strong> A player with an ID{{ gameData.winnerId }}</p>
+
+        <h3>Участники</h3>
+        <table class="participants-table">
+            <thead>
+            <tr>
+                <th>Player ID</th>
+                <th>Position</th>
+                <th>I gave up</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let player of gameData.players">
+                <td>{{ player.userId }}</td>
+                <td>{{ player.position === 'w' ? 'Белые' : 'Черные' }}</td>
+                <td>{{ player.resigned ? 'Да' : 'Нет' }}</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h3>History of moves</h3>
+        <table class="moves-table">
+            <thead>
+            <tr>
+                <th>Turn Number</th>
+                <th>Player</th>
+                <th>Turn</th>
+                <th>Result (notation)</th>
+                <th>Running time</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let move of gameData.moveHistory">
+                <td>{{ move.orderNum }}</td>
+                <td>{{ move.by === 'w' ? 'Белые' : 'Черные' }}</td>
+                <td>{{ move.move }}</td>
+                <td>{{ move.result }}</td>
+                <td>{{ move.iat | date:'mediumTime' }}</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h3>The result of the game</h3>
+        <table class="result-table">
+            <thead>
+            <tr>
+                <th>Player's ID</th>
+                <th>Result</th>
+                <th>Reason</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let info of gameData.finishedInfo">
+                <td>{{ info.userId }}</td>
+                <td>{{ info.result === 'win' ? 'Победа' : 'Поражение' }}</td>
+                <td>{{ info.reason }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="!gameData && searched" class="no-results">
+        <p>The batch with the specified ID was not found.</p>
+    </div>
+</div>

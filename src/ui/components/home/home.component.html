@@ -1,0 +1,104 @@
+<div class="dashboard">
+
+    <section class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Игроков онлайн</h3>
+            <p id="onlinePlayers">{{onlinePlayers}}</p>
+        </div>
+        <div class="stat-card">
+            <h3>В очереди на игру</h3>
+            <p id="gamesToday">{{waitMatch}}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Сыгранных игр (сегодня)</h3>
+            <p id="newComplaints">{{gamesPlayed}}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Среднее время в игре</h3>
+            <p id="avgGameTime">0 мин</p>
+        </div>
+    </section>
+
+    <section class="charts-container">
+        <div class="chart-box">
+            <h2>Количество сыгранных игр</h2>
+            <canvas id="gamesPlayedChart"></canvas>
+        </div>
+
+
+
+        <div class="chart-box">
+            <h2>Средняя длина сессии</h2>
+            <canvas id="sessionTimeChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>Входы в игру</h2>
+            <canvas id="loginsChart"></canvas>
+        </div>
+    </section>
+
+    <section class="map-container">
+        <h2>Карта активности игроков</h2>
+        <div id="worldMap"></div>
+    </section>
+
+    <section class="top-players">
+        <h2>Топ-5 активных игроков</h2>
+        <table class="players-table">
+            <thead>
+            <tr>
+                <th>Игрок</th>
+                <th>Игры</th>
+                <th>Сред. время</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Player123</td>
+                <td>350</td>
+                <td>9 мин</td>
+            </tr>
+            <tr>
+                <td>Winner2025</td>
+                <td>310</td>
+                <td>8.5 мин</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="activity-log" *ngIf="adminLogs.length > 0">
+        <h2>Действия администраторов</h2>
+        <table class="activity-table">
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>admin id</th>
+                <th>Действие</th>
+                <th>IP</th>
+                <th>Браузер</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let log of adminLogs" class="log-entry">
+                <td class="log-date">{{ log.createdAt | date: 'dd.MM.yyyy HH:mm:ss' }}</td>
+                <td class="log-date">{{ log.adminId }}</td>
+                <td class="log-action">
+                    <b class="log-type">{{ log.type }}</b>
+                    <span *ngIf="log.event['comment']" class="log-comment">
+                            <br/>Комментарий: <i>{{ log.event['comment'] }}</i>
+                        </span>
+                    <span *ngIf="log.event['environments']" class="log-object">
+                            <br/><i>{{ log.event['environments']|json }}</i>
+
+                        </span>
+                </td>
+                <td class="log-ip">{{ log.ip }}</td>
+                <td class="log-browser">{{ log.browser }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>

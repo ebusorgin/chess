@@ -1,0 +1,187 @@
+
+.feedbacks-container {
+
+    margin: 0 auto;
+    background-color: #2c2c2c;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #f5c062;
+    font-weight: 500;
+    text-align: center;
+}
+
+.error {
+    background: #9c2e2e;
+    color: white;
+    padding: 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    justify-content: flex-start;
+}
+
+.controls label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: #f5e9d3;
+}
+
+.controls input[type="date"] {
+    background-color: #1e1e1e;
+    color: #f5e9d3;
+    border: 1px solid #555;
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.controls input[type="date"]:focus {
+    outline: none;
+    border-color: #f5c062;
+}
+
+.refresh-btn {
+    background-color: #f5c062;
+    color: #1e1e1e;
+    border: none;
+    border-radius: 5px;
+    padding: 0.45rem 1rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background-color: #e0af50;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    background-color: #1e1e1e;
+}
+
+th, td {
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid #444;
+    font-size: 0.9rem;
+    color: #f5e9d3;
+    vertical-align: top;
+}
+
+th {
+    cursor: pointer;
+    user-select: none;
+    font-weight: 500;
+    color: #f5c062;
+    white-space: nowrap;
+}
+
+th:hover {
+    background-color: #2e2e2e;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid #444;
+    background-color: #2c2c2c;
+    color: #f5e9d3;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+button.save-btn,
+button.delete-btn {
+    padding: 0.3rem 0.6rem;
+    margin: 0.1rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.save-btn {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+.save-btn:hover {
+    background-color: #43a047;
+}
+
+.delete-btn {
+    background-color: #e53935;
+    color: #fff;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.5rem 0;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: #f5e9d3;
+}
+
+.pagination button {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #555;
+    background-color: transparent;
+    color: #f5e9d3;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #333;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.sort-asc::after {
+    content: ' ⬆';
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.sort-desc::after {
+    content: ' ⬇';
+    font-size: 0.75rem;
+    color: #999;
+}
+.actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+}

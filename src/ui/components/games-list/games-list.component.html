@@ -1,0 +1,10 @@
+<div class="games-list">
+<div class="game-row" *ngFor="let game of games">
+    <div class="game-id">#{{ game.gameId }}</div>
+    <div class="game-mode">{{ game.mode }}</div>
+<!--    <div class="game-result" [ngClass]="getResultClass(game.result)">-->
+<!--        {{ game.result.toUpperCase() }}-->
+<!--    </div>-->
+    <div class="game-reason">⚠ {{ game.reason.replace('_', ' ') }}</div>
+    <div class="game-date">📅 {{ game.createdAt | date:'dd.MM.yyyy HH:mm' }}</div>
+</div></div>

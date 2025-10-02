@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+      "moduleResolution": "node",
+      "target": "esnext",
+      "module": "commonjs",
+      "outDir": "dist",
+      "strict": true,
+      "removeComments": true,
+      "esModuleInterop": true,
+      "noImplicitAny": false,
+      "noImplicitThis": true,
+      "strictNullChecks": true,
+      "emitDecoratorMetadata": true,
+      "experimentalDecorators": true,
+      "allowSyntheticDefaultImports": true,
+      "skipLibCheck": true,
+      "paths": {
+        "chess-js": ["./node_modules/chess.js", "./node_modules/@types/chess.js"],
+      },
+      "skipDefaultLibCheck": true,
+      "sourceMap": true,
+      "declaration": false,
+      "resolveJsonModule": true,
+      "allowJs": true
+  },
+  "exclude": [
+    "artifacts", "deploy",
+    "public", "static", "data", "log",
+    "dist", "node_modules",
+    "config", "engine", "images",
+    "secrets", ".trash"
+  ]
+}

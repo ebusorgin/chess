@@ -1,0 +1,222 @@
+[
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Test your strategy!",
+            "body": "Opponents are online — show your best move."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Today is your day to win!",
+            "body": "Open the app and start winning."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "New opponents are online!",
+            "body": "Test your skills against new players."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Ready for a match?",
+            "body": "Play a quick game and enjoy the thrill!"
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Don’t let the board get bored!",
+            "body": "See if you can beat the best."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Show who's the master!",
+            "body": "Join and become the champion of the day!"
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Your opponents miss you!",
+            "body": "Time to fix that and play a game."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "You’re one step away from victory!",
+            "body": "Join and prove you’re the best in chess!"
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Make your move!",
+            "body": "Join in; your board is waiting for your strategy."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Who’s next on the defeated list?",
+            "body": "It might be your next opponent."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "There’s still time for a quick game!",
+            "body": "Join and play before the day ends."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Play and boost your ranking!",
+            "body": "Every game brings you closer to the top."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Jump into the game now!",
+            "body": "Time to warm up your mind and enjoy winning."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Who’s the king of the chess board?",
+            "body": "Could it be you? Prove it right now!"
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Play smarter, win faster!",
+            "body": "Your opponents are ready — are you?"
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "A chess duel awaits you!",
+            "body": "Prove that you are the best strategist!"
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Let’s see who’s the strongest!",
+            "body": "Players are waiting for your challenge right now."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Need to unwind?",
+            "body": "Play a couple of quick games and relax."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Your opponents are already warming up!",
+            "body": "Hurry up to be the first on the board."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Can you win a streak of games?",
+            "body": "Join and try to claim several victories in a row."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "The top players are already online!",
+            "body": "Ready to challenge them? Test your skills."
+        }
+    },
+    
+    {
+        "handler": "daily_c2a",
+        "time_interval": "daily",
+        "time_offset": 64800000,
+        "content": {
+            "title": "Jump into the game right now!",
+            "body": "Your opponents are already waiting for your move."
+        }
+    }
+
+]

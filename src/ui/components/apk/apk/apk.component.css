@@ -1,0 +1,268 @@
+
+.containerws {
+
+    margin-top: 20px;
+    padding: 20px;
+    background: #1a1a1a;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.token-box {
+    padding: 10px;
+    background: #222;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.ws-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.input-field {
+    width: 97%;
+    padding: 8px;
+    background: #222;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: none;
+    background: #d4af37;
+    color: black;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #b8912f;
+}
+
+.btn-danger {
+    background: #a94442;
+}
+
+.btn-danger:hover {
+    background: #872b2b;
+}
+
+.message-box {
+    width: 97%;
+    height: 60px;
+    padding: 8px;
+    background: #222;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    font-size: 14px;
+    resize: none;
+    color: #fff;
+}
+
+.log-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #d4af37;
+}
+
+.log-box {
+    width: 100%;
+    height: 200px;
+    overflow-y: auto;
+    background: #222;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.log-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 14px;
+}
+
+.log-table th {
+    background: #333;
+    color: #d4af37;
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #d4af37;
+}
+
+.log-box {
+    height: 250px;
+    overflow-y: auto;
+    background: #222;
+    padding: 10px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.log-item {
+    border-bottom: 1px solid #444;
+    padding: 4px 0;
+    word-wrap: break-word;
+}
+
+.log-index {
+    color: #d4af37;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+
+.hidden-textarea {
+    position: absolute;
+    left: -9999px;
+}
+
+.loading {
+    text-align: center;
+    font-size: 18px;
+    color: #d4af37;
+}
+
+.error {
+    text-align: center;
+    font-size: 16px;
+    color: #ff4c4c;
+}
+.ban-form {
+    background: #222;
+    border: 1px solid #d4af37;
+    padding: 15px;
+    border-radius: 6px;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #fff;
+}
+
+.ban-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #d4af37;
+    text-align: center;
+}
+
+.ban-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ban-field label {
+    font-weight: bold;
+    color: #d4af37;
+}
+
+.ban-input, .ban-select {
+    width: 100%;
+    padding: 8px;
+    background: #1a1a1a;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.ban-select {
+    cursor: pointer;
+}
+
+.ban-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: none;
+    background: #d4af37;
+    color: black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #b8912f;
+}
+
+.btn-danger {
+    background: #a94442;
+}
+
+.btn-danger:hover {
+    background: #872b2b;
+}
+pre {
+    background-color: #001439;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: break-word;
+
+    color: #fff;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #d4af37;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 14px;
+}
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.btn-shimmer {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: black;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #020505, #fff, #d4af37);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+    transition: transform 0.2s;
+}
+
+.btn-shimmer:hover {
+    transform: scale(1.05);
+}
+.table-container {}
+.table-container tr {}
+.table-container tr td{
+    vertical-align: top;
+    border: 1px solid #d4af37;
+}

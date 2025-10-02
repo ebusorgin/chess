@@ -1,0 +1,41 @@
+<div class="settings-container">
+    <h2>Edit Environment Variables</h2>
+    <form (ngSubmit)="openConfirmationModal()">
+        <table>
+            <thead>
+            <tr>
+                <th>Key</th>
+                <th>Value</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let variable of envVariables">
+                <td>{{ variable.key }}</td>
+                <td>
+                    <input
+                            type="text"
+                            [(ngModel)]="variable.value"
+                            (input)="onValueChange(variable)"
+                            name="{{ variable.key }}"
+                            [class.changed]="variable.changed"
+                    />
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <button type="submit" [disabled]="isSaveDisabled">Save Changes</button>
+    </form>
+</div>
+
+<!-- Popup Confirmation Modal -->
+<div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+        <h3>Confirm Changes</h3>
+        <label for="comment">Reason for Change:</label>
+        <textarea id="comment" [(ngModel)]="comment" required></textarea>
+        <div class="modal-footer">
+            <button (click)="onSaveConfirmed()" [disabled]="!comment.trim()">Confirm</button>
+            <button (click)="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>

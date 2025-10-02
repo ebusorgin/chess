@@ -1,0 +1,182 @@
+
+
+.user-container {
+    max-width: 100%;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+    background: var(--primary-bg);
+    color: var(--text-color);
+}
+
+.search-form {
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.input-group input {
+    width: 50%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--secondary-bg);
+    color: var(--text-color);
+}
+
+.input-group button {
+    padding: 10px 15px;
+    background: var(--button-blue);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.input-group button:hover {
+    background: var(--highlight-color);
+}
+
+.user-list {
+    margin-top: 20px;
+}
+
+.user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--secondary-bg);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+    min-height: 100px;
+    width: 100%;
+    border: 1px solid var(--border-color);
+}
+
+.user-row:hover {
+    background: var(--border-color);
+
+}
+
+.user-avatar {
+    flex: 0 0 60px;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.user-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--highlight-color);
+}
+
+.user-info {
+    flex: 2;
+    text-align: left;
+    padding-left: 20px;
+    cursor: pointer;
+
+}
+
+.user-info h3 {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--highlight-color);
+}
+
+.status {
+    font-size: 0.9em;
+    color: var(--inactive-color);
+}
+
+.online {
+    color: var(--button-green);
+}
+
+.offline {
+    color: var(--inactive-color);
+}
+
+.user-stats {
+    flex: 2;
+    text-align: left;
+}
+
+.user-stats p {
+    margin: 3px 0;
+    font-size: 0.9em;
+}
+
+.user-desks {
+    flex: 3;
+    text-align: left;
+    min-height: 50px;
+}
+
+.user-desks h4 {
+    margin-bottom: 5px;
+    color: var(--highlight-color);
+}
+
+.user-desks ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+}
+
+.user-desks li {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--border-color);
+    font-size: 0.9em;
+    color: var(--text-color);
+}
+
+.user-actions {
+    flex: 0 0 80px;
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 100px;
+}
+
+.btn-edit, .btn-delete {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.btn-edit {
+    background: var(--button-green);
+    color: white;
+}
+
+.btn-delete {
+    background: var(--button-red);
+    color: white;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    background: var(--button-hover-dark);
+}
+
+.no-results {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: var(--button-red);
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+</head>
+<body>
+
+<h2>WebSocket Client</h2>
+<input type="text" id="url" value="ws://ws.chess.local/ws">
+<label for="userAgent">User-Agent:</label>
+<input type="text" id="userAgent" value="Custom-UA-Client/1.0">
+
+<button onclick="connectWebSocket()">Connect</button>
+<button onclick="disconnectWebSocket()">Disconnect</button>
+
+<br><br>
+<pre>
+  {"type":"auth","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc0MDE1ODYzOCwiZXhwIjoxNzQwMjAxODM4fQ.Z8p2Rv_y_VFdXoOeapcw9BFGRDdceW5a_2UdD24pxs8"}
+</pre>
+<pre>
+</pre>
+<br>
+<br>
+<label for="message">Message:</label>
+<input type="text" id="message" value="x-chess">
+<button onclick="sendMessage()">Send</button>
+
+<h3>Messages:</h3>
+<div id="output" style="border: 1px solid black; padding: 10px; width: 50%; height: 200px; overflow-y: auto;"></div>
+
+<script>
+  let socket;
+
+  function connectWebSocket() {
+    const userAgent = document.getElementById("userAgent").value.replace(/\//g, "-");
+    const url = document.getElementById("url").value;
+    const protocols = [userAgent];
+
+    try {
+      socket = new WebSocket(url, protocols);
+
+      socket.onopen = () => {
+        logMessage("open");
+      };
+
+      socket.onmessage = (event) => {
+        logMessage("сообщение вх" + event.data);
+      };
+
+      socket.onclose = () => {
+        logMessage("дисконн");
+      };
+
+      socket.onerror = (error) => {
+          console.log("error",error);
+        logMessage("err " ,error);
+      };
+    } catch (e) {
+      logMessage("что-то не так " + e.message);
+    }
+  }
+
+
+  function disconnectWebSocket() {
+    if (socket) {
+      socket.close();
+    }
+  }
+
+  function sendMessage() {
+    const message = document.getElementById("message").value;
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(message);
+      logMessage("OUT " + message);
+    } else {
+      logMessage("disconn");
+    }
+  }
+
+  function logMessage(message) {
+    const output = document.getElementById("output");
+    output.innerHTML += message + "<br>";
+    output.scrollTop = output.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

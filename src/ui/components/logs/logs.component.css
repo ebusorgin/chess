@@ -1,0 +1,54 @@
+.logs-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 960px;
+    margin: auto;
+    padding: 20px;
+    color: #333;
+}
+
+h2, h3 {
+    color: #2c3e50;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.game-info {
+    padding: 15px;
+    background-color: #f4f9fd;
+    border-radius: 8px;
+    border: 1px solid #cce7ff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+table.players th,
+table.moves th,
+table.finished-info th {
+    background-color: #e9f4fe;
+    padding: 10px;
+    border-bottom: 2px solid #cce7ff;
+}
+
+table td, table th {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+table tbody tr:hover {
+    background-color: #fafcff;
+}
+
+table.finished-info {
+    margin-bottom: 25px;
+}
+
+b {
+    color: #34495e;
+}
+

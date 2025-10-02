@@ -1,0 +1,57 @@
+<div class="containerws">
+    <table class="table-container">
+        <tr>
+            <td>
+                <button class="btn" (click)="tokenGenerate()">create token/ connect ws</button>
+
+                <br>
+                <pre *ngIf="profile.token">
+                        {{ profile.token }}
+                    </pre>
+
+                <textarea #tokenTextarea class="hidden-textarea"></textarea>
+                <div *ngIf="profile.token" class="ws-container">
+<!--                    <input type="text" [(ngModel)]="profile.userAgent" class="input-field" placeholder="User-Agent">-->
+                    <div class="button-group">
+                        <button class="btn btn-danger" *ngIf="connect" (click)="disconnectWs()">disconnect</button>
+                    </div>
+                    <div *ngIf="connect">
+                        <textarea class="message-box" [(ngModel)]="profile.wsMessage" placeholder="JSON MESSAGE"></textarea>
+                        <button class="btn" (click)="sendMessageWs()">send</button>
+                    </div>
+                </div>
+                <div  *ngIf="profile.token" >
+                    <h3 class="log-title">LOG client:</h3>
+                    <table class="log-table">
+                        <tr>
+
+                            <th>Server WS</th>
+                            <th>Server API</th>
+                        </tr>
+                        <tr>
+
+                            <td style="width: 33%">
+                                <div class="log-box">
+                                    <div *ngFor="let msg of profile.logWsMessages; let i = index; let count = count" class="log-item">
+                                        <span class="log-index">{{ profile.logWsMessages.length - i }}.</span> {{ msg }}
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="width: 33%">
+                                <div class="log-box">
+                                    <div *ngFor="let msg of profile.logApiMessages; let i = index; let count = count" class="log-item">
+                                        <span class="log-index">{{ profile.logApiMessages.length - i }}.</span> {{ msg }}
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+            <td style="width: 400px">
+                <app-apk-main></app-apk-main>
+            </td>
+        </tr>
+    </table>
+
+</div>

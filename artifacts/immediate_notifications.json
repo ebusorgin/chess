@@ -1,0 +1,30 @@
+[
+    {
+        "handler": "chat_message",
+        "content": {
+            "title": "💬 New message!",
+            "body": "Check your chat 👀"
+        }
+    },
+    {
+        "handler": "game_invite",
+        "content": {
+            "title": "⚔️ New challenge!",
+            "body": "Accept it and prove your skills 🏆"
+        }
+    },
+    {
+        "handler": "friend_request",
+        "content": {
+            "title": "👋 New friend request!",
+            "body": "Check the list of requests 👀"
+        }
+    },
+    {
+        "handler": "friend_accepted",
+        "content": {
+            "title": "👋 You have a new friend!",
+            "body": "Your friend request has been accepted"
+        }
+    }
+]

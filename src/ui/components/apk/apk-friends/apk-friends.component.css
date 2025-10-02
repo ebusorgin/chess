@@ -1,0 +1,74 @@
+.friends-container {
+
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #1e1e1e;
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.title {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.search-bar {
+    width: 100%;
+    background: #2b2b2b;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.invite-btn {
+    width: 100%;
+    background: #333;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 15px;
+
+    &:hover {
+        background: #444;
+    }
+}
+
+.empty-friends {
+    margin-top: 30px;
+    text-align: center;
+    color: #aaa;
+
+    .icon {
+        font-size: 40px;
+        color: #666;
+    }
+
+    .no-friends-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .no-friends-text {
+        font-size: 14px;
+    }
+}

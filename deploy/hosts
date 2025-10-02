@@ -1,0 +1,9 @@
+# System hosts file adjustment for local deployment of reverse proxies or webhook receivers
+
+127.0.0.1       admin.chess.local
+127.0.0.1       chess.local
+127.0.0.1       ws.chess.local
+127.0.0.1       dbadmin.chess.local
+127.0.0.1       rcwh.chess.webhook
+127.0.0.1       rmq.chess.local
+127.0.0.1       apidoc.chess.local

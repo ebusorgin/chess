@@ -1,0 +1,41 @@
+<div class="subscription-container">
+    <div class="header">
+        <button class="close-btn" (click)="closeSubscription()">✖</button>
+        <div class="app-icon">X</div>
+        <button class="restore-btn">Restore</button>
+    </div>
+
+    <div class="board">
+        <div class="checkerboard"></div>
+    </div>
+
+    <h2 class="title">{{ getSubscriptionInfo() }}</h2>
+
+    <div class="pricing">
+        <div class="price-option best-value">
+            <span class="icon">∞</span>
+            <p>lifetime</p>
+            <p class="price">฿2,683.70</p>
+        </div>
+
+        <div class="price-option most-popular">
+            <p class="highlight">MOST POPULAR</p>
+            <p class="duration">12 months</p>
+            <p class="monthly">฿91.67/month</p>
+            <p class="free-trial">7-day free trial</p>
+            <p class="price">฿1,100.00</p>
+        </div>
+
+        <div class="price-option">
+            <p>1 month</p>
+            <p class="price">฿175.00</p>
+        </div>
+    </div>
+
+    <button class="subscribe-btn">LEGACY (default) OFFERING</button>
+
+    <p class="terms">
+        By subscribing to X-Chess, you agree to our
+        <a href="#">Privacy Policy</a> and <a href="#">Terms of Use</a>
+    </p>
+</div>

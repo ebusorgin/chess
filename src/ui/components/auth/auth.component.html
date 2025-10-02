@@ -1,0 +1,31 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="logo-container">
+            <img src="./logo.png" alt="Логотип">
+            <h1>X-Chess</h1>
+        </div>
+
+        <h2>Вход в систему</h2>
+        <p class="auth-subtitle">Введите логин/пароль для входа в админ-панель</p>
+        <input
+                [(ngModel)]="username"
+                type="username"
+                placeholder="Введите логин"
+                class="auth-input"
+                (keyup.enter)="login()"
+        />
+        <input
+                [(ngModel)]="password"
+                type="password"
+                placeholder="Введите пароль"
+                class="auth-input"
+                (keyup.enter)="login()"
+        />
+
+        <button (click)="login()" class="auth-button" [disabled]="isLoading">
+            {{ isLoading ? 'Загрузка...' : 'Войти' }}
+        </button>
+
+        <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </div>
+</div>

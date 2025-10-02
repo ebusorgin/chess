@@ -1,0 +1,219 @@
+<div class="user-profile-container" *ngIf="!isLoading && user">
+    <div class="profile-header">
+        <div class="avatar-container">
+            <img [src]="user.avatar && !user.hidden ? user.avatar : './default-avatar.png'" alt="User Avatar">
+
+            <div class="edit-popover" *ngIf="activeEdit === 'avatar'">
+                <input type="file" (change)="onAvatarChange($event)">
+                <div class="popover-buttons">
+                    <button (click)="closeEdit()">Save</button>
+                    <button (click)="closeEdit()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="basic-info">
+            <h2 class="editable-field">
+                <span class="field-label">Name:</span>
+                <span class="field-value">{{ user.displayName }}</span>
+                <button class="edit-button" (click)="openEdit('displayName')">🛠</button>
+                <div class="edit-popover" *ngIf="activeEdit === 'displayName'">
+                    <input type="text" [(ngModel)]="editableFields.displayName">
+                    <div class="popover-buttons">
+                        <button (click)="saveEdit('displayName')">Save</button>
+                        <button (click)="closeEdit()">Cancel</button>
+                    </div>
+                </div>
+            </h2>
+            <p><strong>ID:</strong> {{ user.id }}</p>
+            <p><strong>User ID:</strong> {{ user.userId }}</p>
+            <p><strong>Account Created:</strong> {{ user.createdAt | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+            <strong>Last
+                Online:</strong> {{ user.lastOnline ? (user.lastOnline | date:'yyyy-MM-dd HH:mm:ss') : 'Never' }}
+            <p><strong>Status:</strong> {{ user.isOnline ? 'Online 🟢' : 'Offline 🔴' }}</p>
+        </div>
+    </div>
+
+    <div class="profile-body">
+        <div class="editable-field">
+            <strong>Country:</strong>
+            <span class="field-value">{{ user.country || 'Not specified' }}</span>
+            <button class="edit-button" (click)="openEdit('country')">🛠</button>
+            <div class="edit-popover" *ngIf="activeEdit === 'country'">
+                <input type="text" [(ngModel)]="editableFields.country" placeholder="Enter country">
+                <div class="popover-buttons">
+                    <button (click)="saveEdit('country')">Save</button>
+                    <button (click)="closeEdit()">Cancel</button>
+                </div>
+            </div>
+        </div>
+        <div class="editable-field">
+            <strong>About:</strong>
+            <span class="field-value">{{ user.bio || 'Not specified' }}</span>
+            <button class="edit-button" (click)="openEdit('bio')">🛠</button>
+            <div class="edit-popover" *ngIf="activeEdit === 'bio'">
+                <textarea [(ngModel)]="editableFields.bio" placeholder="Tell us about yourself"></textarea>
+                <div class="popover-buttons">
+                    <button (click)="saveEdit('bio')">Save</button>
+                    <button (click)="closeEdit()">Cancel</button>
+                </div>
+            </div>
+        </div>
+        <p><strong>Friends:</strong> {{ user.friend_count || '0' }}</p>
+        <p><strong>Games Played:</strong> {{ user.game_count || '0' }}</p>
+        <p><strong>Unfinished Games:</strong> {{ user.unfinished_games_count || '0' }}</p>
+        <p *ngIf="user.hidden" class="hidden-profile">🔒 Profile is hidden</p>
+    </div>
+    <div class="game-desks">
+        <h3>Game Bans</h3>
+
+        <button (click)="openAddBan()">Add Ban</button>
+
+        <div *ngIf="showBanForm" class="ban-form">
+            <h4 class="ban-title">New Ban</h4>
+
+            <div class="ban-field">
+                <label>Target:</label>
+                <input type="text" [(ngModel)]="newBan.target" class="ban-input">
+            </div>
+
+            <div class="ban-field">
+                <label>Type:</label>
+                <select [(ngModel)]="newBan.type" class="ban-select">
+                    <option value="user_id">User ID</option>
+                    <option value="ext_uid">External UID</option>
+                    <option value="ip">IP Address</option>
+                </select>
+            </div>
+
+            <div class="ban-field">
+                <label>Issued By:</label>
+                <input type="text" [(ngModel)]="newBan.applied_to" class="ban-input">
+            </div>
+
+            <div class="ban-field">
+                <label>Expiry (timestamp):</label>
+                <input type="number" [(ngModel)]="newBan.expiry" class="ban-input">
+            </div>
+
+            <div class="ban-buttons">
+                <button class="btn" (click)="addBan()">Save Ban</button>
+                <button class="btn btn-danger" (click)="cancelAddBan()">Cancel</button>
+            </div>
+        </div>
+
+
+        <div *ngIf="user.ban_list.length > 0; else noBans">
+            <table>
+                <thead>
+                <tr>
+                    <th>Expiry</th>
+                    <th>Issued At</th>
+                    <th>ID</th>
+                    <th>Issued By</th>
+                    <th>Target</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let ban of user.ban_list">
+                    <td>{{ ban.expiry }}</td>
+                    <td>{{ ban.iat }}</td>
+                    <td>{{ ban.id }}</td>
+                    <td>{{ ban.issued_by }}</td>
+                    <td>{{ ban.target }}</td>
+                    <td>{{ ban.type }}</td>
+                    <td>
+                        <button (click)="removeBan(ban.id)">Remove Ban</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <ng-template #noBans>
+            <p>No active bans</p>
+        </ng-template>
+    </div>
+
+
+    <div class="game-desks">
+        <h3>Game Desks</h3>
+        <div *ngIf="user.desk_list.length > 0; else noDesks">
+            <table>
+                <thead>
+                <tr>
+                    <th>Desk ID</th>
+                    <th>Wins</th>
+                    <th>Active</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let desk of user.desk_list">
+                    <td>{{ desk.desk_id }}</td>
+                    <td>{{ desk.wins }}</td>
+                    <td>{{ desk.active ? 'Yes' : 'No' }}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <ng-template #noDesks>
+            <p>No desks available</p>
+        </ng-template>
+    </div>
+
+
+    <div class="friends-list">
+        <h3>Friends</h3>
+
+        <ng-template #noFriends>
+            <p>No friends found</p>
+        </ng-template>
+    </div>
+
+    <div class="ratings">
+        <h3>Ratings</h3>
+        <div *ngIf="user.rating_list.length > 0; else noRatings">
+            <table>
+                <thead>
+                <tr>
+                    <th>Rating Type</th>
+                    <th>Value</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let rating of user.rating_list">
+                    <td>{{ rating.type }}</td>
+                    <td>{{ rating.value }}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <ng-template #noRatings>
+            <p>No ratings available</p>
+        </ng-template>
+    </div>
+    <div class="finished-games-container" *ngIf="user.finished_games_list && user.finished_games_list.length > 0">
+        <h2 class="section-title">Finished Games</h2>
+
+
+            <app-games-list [games]="user.finished_games_list"></app-games-list>
+
+
+    </div>
+
+
+
+    <hr>
+    <app-apk [user]="user"></app-apk>
+
+
+    <div>
+
+        <br>
+        <br>
+    </div>
+</div>
+
+<div class="loading" *ngIf="isLoading">Loading profile...</div>
+<div class="error" *ngIf="!isLoading && error">{{ error }}</div>

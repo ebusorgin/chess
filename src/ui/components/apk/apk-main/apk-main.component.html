@@ -1,0 +1,65 @@
+{{page}}
+<div style="min-height: 650px">
+
+
+<div class="container" *ngIf="page === 'main'">
+    <div class="subscription" (click)="page = 'subscribe'">
+        <p>Try Subscription</p>
+        <span>7 days free</span>
+    </div>
+
+    <div class="menu">
+        <div class="menu-item">
+            <div class="icon cap"></div>
+            <div>
+                <p class="title">Lessons</p>
+                <p class="desc">Become chess master step by step!</p>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <div class="icon book"></div>
+            <div>
+                <p class="title">Puzzles</p>
+                <p class="desc">Solve challenge of varying difficulty</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="weekly-challenge">
+        <p class="title">Weekly Challenge!</p>
+        <p class="rank">Your rank: <b>100th</b></p>
+
+        <div class="player">
+            <div class="avatar board"></div>
+            <p class="name">user 1</p>
+            <p class="score">⭐ 570</p>
+        </div>
+
+        <div class="player">
+            <div class="avatar profile1"></div>
+            <p class="name">user 2</p>
+            <p class="score">⭐ 199</p>
+        </div>
+
+        <div class="player">
+            <div class="avatar profile2"></div>
+            <p class="name">user 3</p>
+            <p class="score">⭐ 195</p>
+        </div>
+    </div>
+
+    <button class="play-btn" (click)="page='play-choice'">Play</button>
+</div>
+
+<app-apk-subscribe *ngIf="page === 'subscribe'" (page)="page=$event"></app-apk-subscribe>
+<app-apk-play-choice *ngIf="page === 'play-choice'" (page)="page=$event"></app-apk-play-choice>
+<app-apk-friends *ngIf="page === 'friends'" (page)="page=$event"></app-apk-friends>
+</div>
+<div class="bottom-menu">
+    <div class="bottom-icon home" (click)="page='main'"></div>
+    <div class="bottom-icon learn"  (click)="page='learn'"></div>
+    <div class="bottom-icon play" (click)="page='play-choice'"></div>
+    <div class="bottom-icon friends" (click)="page='friends'"></div>
+    <div class="bottom-icon profile" (click)="page='profile'"></div>
+</div>

@@ -1,0 +1,5 @@
+
+
+export const APP_NOTIFICATIONS_STORE_TTL = 30 * 86_400_000 // 30days
+export const APP_NOTIFICATIONS_MAX_PER_USER = 100
+export const APP_NOTIFICATIONS_PRESERVED_TYPES = ['start']

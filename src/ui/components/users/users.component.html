@@ -1,0 +1,64 @@
+<div class="user-container">
+    <h1>User Directory</h1>
+
+    <form (submit)="searchUser($event)" class="search-form">
+        <div class="input-group">
+            <input
+                    id="searchInput"
+                    type="text"
+                    [(ngModel)]="searchQuery"
+                    name="searchQuery"
+                    placeholder="🔍 Search by ID or Username..."
+            />
+            <button type="submit">Search</button>
+        </div>
+    </form>
+
+    <div *ngIf="isLoading" class="loading">
+        <p>⏳ Loading users...</p>
+    </div>
+
+    <div class="user-list" *ngIf="users.length > 0">
+        <div class="user-row" *ngFor="let user of users">
+            <div class="user-avatar" [routerLink]="['/profile', user.userId]">
+                <img
+                        [src]="user.avatar && !user.hidden ? user.avatar : './default-avatar.png'"
+                        alt="User Avatar">
+            </div>
+
+            <div class="user-info" [routerLink]="['/profile', user.userId]">
+                <h3 >{{ user.displayName }}</h3>
+                <p>ID: {{ user.id }} | User ID: {{ user.userId }}</p>
+                <p class="status" [ngClass]="{'online': user.isOnline, 'offline': !user.isOnline}">
+                    {{ user.isOnline ? '🟢 Online' : '⚪ Offline' }}
+                </p>
+            </div>
+
+            <div class="user-stats">
+                <p><i class="fas fa-gamepad"></i> {{ user.game_count }} Games</p>
+                <p><i class="fas fa-clock"></i> {{ user.unfinished_games_count }} Unfinished</p>
+                <p><i class="fas fa-users"></i> {{ user.friend_count }} Friends</p>
+            </div>
+
+            <div class="user-desks" [ngStyle]="{visibility: user.desk_list.length > 0 ? 'visible' : 'hidden'}">
+                <h4>Desks</h4>
+                <ul>
+                    <li *ngFor="let desk of user.desk_list">
+                        <span class="desk-id">🆔 {{ desk.desk_id }}</span>
+                        <span>🏆 {{ desk.wins }}</span>
+                        <span [class.active]="desk.active">⚡ {{ desk.active ? 'Active' : 'Inactive' }}</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="user-actions">
+                <button class="btn-edit" (click)="editUser(user.id)">✏️</button>
+                <button class="btn-delete" (click)="deleteUser(user.id)">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="searchAttempted && users.length === 0" class="no-results">
+        <p>🚫 No users found.</p>
+    </div>
+</div>

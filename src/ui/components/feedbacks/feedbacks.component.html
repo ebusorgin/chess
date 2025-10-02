@@ -1,0 +1,76 @@
+<div class="feedbacks-container">
+    <h2>Feedbacks</h2>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!reports.length && !error">
+        Loading data...
+    </div>
+
+
+    <div class="controls">
+        <label>
+            From:
+            <input type="date" [(ngModel)]="startDate">
+        </label>
+        <label>
+            To:
+            <input type="date" [(ngModel)]="endDate">
+        </label>
+        <button class="refresh-btn" (click)="getReports()">🔄 Refresh</button>
+    </div>
+
+
+    <div class="pagination" *ngIf="reports.length">
+        <button (click)="prevPage()" [disabled]="currentPage <= 1">⬅ Prev</button>
+        <span>Page {{ currentPage }} / {{ maxPage }}</span>
+        <button (click)="nextPage()" [disabled]="currentPage >= maxPage">Next ➡</button>
+
+    </div>
+
+    <table *ngIf="reports.length">
+        <thead>
+        <tr>
+            <th (click)="changeSort('id')">ID <span [ngClass]="getSortIcon('id')"></span></th>
+            <th (click)="changeSort('from')">From <span [ngClass]="getSortIcon('from')"></span></th>
+            <th (click)="changeSort('type')">Type <span [ngClass]="getSortIcon('type')"></span></th>
+            <th (click)="changeSort('subject')">Subject <span [ngClass]="getSortIcon('subject')"></span></th>
+            <th (click)="changeSort('subject_id')">Subject ID <span [ngClass]="getSortIcon('subject_id')"></span></th>
+            <th>Message</th>
+            <th>Meta</th>
+            <th (click)="changeSort('iat')">Issued At <span [ngClass]="getSortIcon('iat')"></span></th>
+            <th>Tags</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let report of reports">
+            <td>{{ report.id }}</td>
+            <td>{{ report.from }}</td>
+            <td>{{ report.type }}</td>
+            <td>{{ report.subject }}</td>
+            <td>{{ report.subject_id }}</td>
+            <td><input type="text" [(ngModel)]="report.message"></td>
+            <td><input type="text" [(ngModel)]="report.meta"></td>
+            <td>{{ report.iat | date:'medium' }}</td>
+            <td><input type="text" [(ngModel)]="report.tags"></td>
+            <td>
+                <div class="actions">
+                    <button class="save-btn" (click)="updateReport(report)">💾 Save</button>
+                    <button class="delete-btn" (click)="deleteReport(report.id)">❌ Delete</button>
+                </div>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination" *ngIf="reports.length">
+        <button (click)="prevPage()" [disabled]="currentPage <= 1">⬅ Prev</button>
+        <span>Page {{ currentPage }} / {{ maxPage }}</span>
+        <button (click)="nextPage()" [disabled]="currentPage >= maxPage">Next ➡</button>
+
+    </div>
+</div>

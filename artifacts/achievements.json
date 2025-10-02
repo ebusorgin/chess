@@ -1,0 +1,100 @@
+[
+    {
+      "id": 1,
+      "default_caption": "Win 1 online game",
+      "default_name": "First Step",
+      "handler": "online_wins",
+      "trigger_at": 1
+    },
+    {
+      "id": 2,
+      "default_caption": "Win 5 online games",
+      "default_name": "Budding Strategist",
+      "handler": "online_wins",
+      "trigger_at": 5
+    },
+    {
+      "id": 3,
+      "default_caption": "Win 10 online games",
+      "default_name": "Chess Warrior",
+      "handler": "online_wins",
+      "trigger_at": 10
+    },
+    {
+      "id": 4,
+      "default_caption": "Win 25 online games",
+      "default_name": "Seasoned Player",
+      "handler": "online_wins",
+      "trigger_at": 25
+    },
+    {
+      "id": 5,
+      "default_caption": "Win 50 online games",
+      "default_name": "Unyielding Strategist",
+      "handler": "online_wins",
+      "trigger_at": 50
+    },
+    {
+      "id": 6,
+      "default_caption": "Win 100 online games",
+      "default_name": "Chess Ace",
+      "handler": "online_wins",
+      "trigger_at": 100
+    },
+    {
+      "id": 7,
+      "default_caption": "Win 250 online games",
+      "default_name": "Grand Champion",
+      "handler": "online_wins",
+      "trigger_at": 250
+    },
+    {
+      "id": 8,
+      "default_caption": "Win 500 online games",
+      "default_name": "Lord of Chess",
+      "handler": "online_wins",
+      "trigger_at": 500
+    },
+    {
+      "id": 9,
+      "default_caption": "Defeat the AI (Easy)",
+      "default_name": "Beginner's Triumph",
+      "handler": "ai_0",
+      "trigger_at": 1
+    },
+    {
+      "id": 10,
+      "default_caption": "Defeat the AI (Normal)",
+      "default_name": "Tactical Victory",
+      "handler": "ai_1",
+      "trigger_at": 1
+    },
+    {
+      "id": 11,
+      "default_caption": "Defeat the AI (Hard)",
+      "default_name": "Challenger's Glory",
+      "handler": "ai_2",
+      "trigger_at": 1
+    },
+    {
+      "id": 12,
+      "default_caption": "Defeat the AI (Expert)",
+      "default_name": "Veteran of the Board",
+      "handler": "ai_3",
+      "trigger_at": 1
+    },
+    {
+      "id": 13,
+      "default_caption": "Defeat the AI (Master)",
+      "default_name": "Grandmaster of Chess",
+      "handler": "ai_4",
+      "trigger_at": 1
+    },
+    {
+      "id": 22,
+      "default_caption": "Send One Message",
+      "default_name": "First Communication",
+      "handler": "chat_messages",
+      "trigger_at": 1
+    }
+]

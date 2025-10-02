@@ -1,0 +1,25 @@
+<div class="metrics-container">
+    <h2>Метрики</h2>
+
+    <div class="metrics-filters">
+        <div class="date-range">
+            <label>Start:</label>
+            <input type="datetime-local" [(ngModel)]="startDateTime">
+
+            <label>End:</label>
+            <input type="datetime-local" [(ngModel)]="endDateTime">
+
+            <button (click)="getMetrics()">Загрузить</button>
+        </div>
+    </div>
+
+
+    <div *ngIf="!metrics.length" class="no-data">
+        Нет данных для отображения.
+    </div>
+
+    <div class="chart-box" *ngFor="let subject of uniqueSubjects">
+        <h3>{{ subject }}</h3>
+        <canvas [id]="'chart_' + subject"></canvas>
+    </div>
+</div>

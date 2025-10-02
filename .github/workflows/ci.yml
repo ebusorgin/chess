@@ -1,0 +1,75 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  IS_ACT_RUNNER: ${{ secrets.IS_ACT_RUNNER || 'false' }}
+
+jobs:
+  build_test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '20'
+
+    - name: Install dependencies
+      run: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install
+
+    - name: Build project
+      run: npm run build
+
+    - name: Build UI
+      run: npm run build:ui
+
+    - name: Restore file permissions for build artifacts in local environment
+      if: env.IS_ACT_RUNNER == 'true'
+      run: |
+        echo "Restoring file permissions for build artifacts..."
+        chmod 777 ./dist -R
+        echo "File permissions restored"
+
+    - name: Detect Runner Type
+      id: runner_check
+      run: |
+        if [ $IS_ACT_RUNNER == "true" ]; then
+          echo "IS_ACT_RUNNER=true" >> $GITHUB_ENV
+          echo "Running on ACT runner"
+        else
+          echo "IS_ACT_RUNNER=false" >> $GITHUB_ENV
+          echo "Running on GitHub Actions runner"
+        fi
+
+    - name: Spin up environment for GitHub Actions
+      if: env.IS_ACT_RUNNER == 'false'
+      run: |
+        cp .env.test .env
+        echo "Starting up backing services..."
+        docker compose up -d
+        until [ "$(docker inspect --format '{{.State.Health.Status}}' chess-db-pg)" == "healthy" ]; do
+          echo "Waiting for chess-db-pg to become healthy..."
+          sleep 3
+        done
+        echo "Backing services started"
+
+    - name: Run tests
+      run: npm test
+
+    - name: Teardown
+      if: ${{ always() && env.IS_ACT_RUNNER == 'false' }}
+      run: |
+        echo "Tearing down backing services..."
+        docker compose down
+        echo "Backing services torn down"
+
